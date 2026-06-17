@@ -10,7 +10,7 @@ You approve every one before anything posts.
 - **Claude Code** (desktop or CLI).
 - **Google Chrome** (used headless to render the slides).
 - **Python 3** with **yt-dlp** (`pip install yt-dlp` or `brew install yt-dlp`) for YouTube transcripts. On Linux/Windows also `pip install pillow` for JPEG export (macOS uses built-in `sips`).
-- **The `copywriting` skill** (the carousel writes every caption and headline with it): install once with `npx skills add coreyhaines31/marketingskills@copywriting`.
+- **The `copywriting` skill** (the carousel writes every caption and headline with it): install once with `npx skills add coreyhaines31/marketingskills@copywriting -g`.
 - Tested on **macOS**. Linux works (Chrome auto-detected); Windows via Git Bash is best-effort.
 - Optional: an AI image provider for concept illustrations, either **kie.ai** (default) or **Higgsfield**, and a **Postiz** account (auto-draft to Instagram). The core works without any of these; if a provider is unavailable the skill tells you and offers alternatives.
 
@@ -19,8 +19,9 @@ You approve every one before anything posts.
 One line, via the skills CLI:
 
 ```bash
-npx skills add lfsadigital/content-to-carousel
+npx skills add lfsadigital/content-to-carousel -g
 ```
+(The `-g` installs it globally, so it works in every Claude Code session. Drop `-g` to install only into the current project.)
 
 Or manually: copy this folder to `~/.claude/skills/content-to-carousel/`.
 

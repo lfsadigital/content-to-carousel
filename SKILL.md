@@ -97,7 +97,7 @@ logo authenticity, rule compliance). Fix and re-render before showing the user.
 ### Step 5 - Caption (REQUIRED: use the `copywriting` skill)
 
 ALWAYS craft the caption with the **`copywriting`** skill; never hand-write it. If it is not installed,
-install it first: `npx skills add coreyhaines31/marketingskills@copywriting`. Pass it the content + the
+install it first: `npx skills add coreyhaines31/marketingskills@copywriting -g`. Pass it the content + the
 approved beats + the brand voice, then apply the guardrails on top (no em dashes, max 5 hashtags, claims
 trace to the source) + one alt text per slide describing the ACTUAL rendered slides. Save `caption.md`.
 Only if it genuinely cannot be installed, fall back to `reference/voice-and-copy.md` and tell the user to
