@@ -1,0 +1,29 @@
+/* ============================================================
+   LFSA Digital brand layer. Load AFTER engine.css.
+   Palette pulled from lfsadigital.com (navy + gold + sky blue).
+   Two modes: <body data-mode="light"> or data-mode="dark".
+   Style language adapted (not copied) from the 8x reference:
+   graph-paper grid + ONE gold accent + highlighter keywords
+   + hand-drawn doodles + B/W hero with gold glow.
+   ============================================================ */
+
+[data-mode="light"]{
+  --bg:#ffffff; --bg-2:#f7f8fb;
+  --grid:rgba(10,36,99,.06); --grid-strong:rgba(10,36,99,.10);
+  --ink:#0A2463; --ink-soft:#475569; --muted:#9aa3b5;
+  --accent:#F5C518; --accent-deep:#E0B100; --ink-on-accent:#0A2463;
+  --secondary:#2DA0E0; --card:#ffffff; --hairline:rgba(10,36,99,.14);
+  --hero-glow:rgba(245,197,24,.50);
+}
+
+[data-mode="dark"]{
+  --bg:#061640; --bg-2:#0A2463;
+  --grid:rgba(255,255,255,.06); --grid-strong:rgba(255,255,255,.10);
+  --ink:#ffffff; --ink-soft:#cbd5e1; --muted:#7c89a8;
+  --accent:#F5C518; --accent-deep:#E0B100; --ink-on-accent:#061640;
+  --secondary:#54B8EE; --card:#0A2463; --hairline:rgba(245,197,24,.28);
+  --hero-glow:rgba(245,197,24,.62);
+}
+
+/* slight warm tint on the page-2 surface if needed */
+body{background:var(--bg);}

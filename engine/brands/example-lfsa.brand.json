@@ -1,0 +1,43 @@
+{
+  "_README": "Worked EXAMPLE brand pack. Copy this to engine/brands/<your-brand>.brand.json and edit. Its companion is engine/brands/example-lfsa.css. See reference/brand-pack.md for how to derive the CSS tokens.",
+  "brand": "example-lfsa",
+  "displayName": "LFSA Digital (example)",
+  "handles": { "instagram": "@yourhandle", "youtube": "@yourhandle" },
+  "youtube": { "channelId": "UCxxxxxxxxxxxxxxxxxxxxxx", "channelUrl": "https://www.youtube.com/@yourhandle" },
+  "css": "brands/example-lfsa.css",
+  "defaultMode": "light",
+  "badge": { "text": "LF", "photo": "assets/avatar.jpg (optional; if no file, the initials text is used)" },
+  "colors": {
+    "_comment": "The 3-4 base colours you collect at onboarding. The .css file turns these into the ~12 engine tokens (see reference/brand-pack.md).",
+    "bg_light": "#ffffff", "bg_dark": "#061640",
+    "ink_light": "#0A2463", "ink_dark": "#ffffff",
+    "accent": "#F5C518", "accent_deep": "#E0B100",
+    "secondary": "#2DA0E0",
+    "ink_on_accent_light": "#0A2463", "ink_on_accent_dark": "#061640"
+  },
+  "fonts": { "display": "Poppins (800)", "body": "Poppins (400/600)", "note": "bundled in engine/fonts/ so headless Chrome renders without installs" },
+  "lockup": { "badgeText": "LF", "handle": "@yourhandle", "descriptor": "Your one-line descriptor" },
+  "cta": { "coverText": "Watch the full video", "buttonText": "WATCH ON YOUTUBE", "subtext": "New builds every week.",
+           "_note": "A video drives to 'watch', an article to 'read'. This brand CTA OVERRIDES the generic per-input default." },
+  "hero": { "modes": ["thumb", "portrait", "cutout"], "default": "thumb",
+            "note": "thumb = source thumbnail (B/W + accent border); portrait = round B/W founder photo + accent ring; cutout = transparent PNG + glow." },
+  "assetRules": {
+    "realLogosOnly": true,
+    "rule": "Use only real official logos (fetch the actual mark). NEVER fabricate one. Generic concept icons (shield, doc, chip, arrow) are fine. Photos must be real, never AI-faked.",
+    "logoSources": ["Wikimedia Commons (reliable, incl. big brands)", "cdn.simpleicons.org/<slug> (small/dev brands only; 404s for many big trademarks)"],
+    "verify": "every fetched logo SVG must be non-empty (not 0 bytes) before use"
+  },
+  "voice": {
+    "noEmDashes": true,
+    "maxHashtags": 5,
+    "rules": ["conversational, direct, no fluff", "honesty over hype, no AI-sounding language", "second person where natural", "claims trace to the source"],
+    "audience": "describe this brand's audience here"
+  },
+  "style": {
+    "_note": "Set during onboarding from the user's reference screenshot, or the clean default. Future runs reuse this so the user supplies a reference only once.",
+    "background": "grid", "accent": "single", "headline": "highlighter", "doodles": true, "hero": "thumbnail"
+  },
+  "canvas": { "w": 1080, "h": 1350, "ratio": "4:5" },
+  "slideCount": { "min": 7, "max": 9 },
+  "arc": ["cover (dark)", "5-7 takeaways (light)", "CTA (dark)"]
+}

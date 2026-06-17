@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+  html,body{margin:0;background:#e9eaee;font-family:-apple-system,'SF Pro Text',Arial,sans-serif;}
+  .wrap{display:flex;flex-wrap:wrap;gap:22px;padding:26px;align-items:flex-start;}
+  .card{background:#fff;border-radius:12px;box-shadow:0 8px 26px rgba(0,0,0,.12);overflow:hidden;width:300px;}
+  .card img{display:block;width:300px;height:375px;object-fit:cover;}
+  .card .lbl{font-size:15px;font-weight:600;color:#333;padding:9px 12px;letter-spacing:.2px;}
+  .miss{display:none;}
+</style></head>
+<body>
+<div class="wrap" id="wrap"></div>
+<script>
+  // Generalized: shows out/slide1.png .. out/slideN.png, hides any that don't exist.
+  const wrap = document.getElementById('wrap');
+  for (let i=1; i<=12; i++){
+    const card = document.createElement('div'); card.className='card';
+    const img = document.createElement('img');
+    img.src = 'out/slide'+i+'.png';
+    img.onerror = ()=>{ card.className='card miss'; };
+    const lbl = document.createElement('div'); lbl.className='lbl'; lbl.textContent='slide'+i;
+    card.appendChild(img); card.appendChild(lbl); wrap.appendChild(card);
+  }
+</script>
+</body></html>
