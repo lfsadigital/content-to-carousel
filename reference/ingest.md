@@ -60,6 +60,43 @@ one. Fall back in this order: (1) the publication's own real logo (fetch it), (2
 entity actually named in the article, (3) a type-driven cover with no photographic hero. Set
 `hero.type` in source.json to match what you used (e.g. `"og-image"`, `"logo"`, or `"none"`).
 
+### When the site blocks you (403)
+
+Some publishers block automated fetches. openai.com, for example, returns HTTP 403 to WebFetch, to
+plain `curl` with a browser User-Agent, and to the Apify rag-web-browser (confirmed 2026-08-02).
+Never fall back to drafting from the title, the URL slug, or the og:description. That is the
+article-side version of the "never use the video description" rule above, and it produces a carousel
+that does not match the piece. Work down this ladder instead:
+
+```bash
+# TIER 1 (default): WebFetch on the URL.
+
+# TIER 2: curl with a real browser User-Agent. Fixes sites that only block the default agent.
+curl -sL --max-time 45 -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 \
+(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "<URL>"
+```
+
+**TIER 3: a search-API fetch tool**, if one is connected. Exa's `web_fetch_exa` returned the full
+openai.com body text when tiers 1 and 2 both 403'd; set `maxCharacters` high enough for the whole
+post. An Apify `rag-web-browser` run is the other option, though it also failed on openai.com, so
+prefer Exa where both are available.
+
+**TIER 4: drive a real browser**, if the harness has one (an in-app preview browser, a Chrome
+extension, or any headless browser you can script). Load the page and read the DOM directly. This is
+also the reliable way to get `og:image` when the HTML never reaches you any other way:
+
+```js
+JSON.stringify([...document.querySelectorAll('meta[property^="og:"]')]
+  .map(m => ({k: m.getAttribute('property'), v: m.content})))
+```
+
+**TIER 5: no article text obtained.** Same rule as video. Interactive run: ask the user to paste the
+text. Unattended run: do NOT draft it, note the skip, and do NOT mark it processed, so it retries
+once the block lifts.
+
+Tiers 3 and 4 can be mixed: body text from a fetch tool, `og:image` from the browser. Record which
+path worked in `source.json` under `ingestNote` so the next run does not rediscover it from scratch.
+
 ## Pasted text / generic link
 
 Use the text directly as `content.text`. If there is no clear title or source, ask the user for a
