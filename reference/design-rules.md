@@ -23,6 +23,21 @@ once** - the YouTube thumbnail, or a news article's own OG/featured image. Its n
 video). The cover may use it too, or an AI illustration. Never replace the source hero with AI art on
 every slide, or the viewer never sees what they are being sent to.
 
+### Photo or illustration? Choose the component BEFORE you render
+
+`.hero.thumb img` hard-codes `filter:grayscale(1)`. That is right for a photo or a YouTube
+thumbnail, and **wrong for line art**: an illustrated og:image flattens to a dead grey box that
+reads as a broken image at feed size. Many company blogs use a line drawing on a soft flat colour
+as their og:image, so this comes up often on article inputs.
+
+- Photographic source image -> `class="hero thumb"` (grayscale is the house look).
+- Illustration, line art, or a flat-colour title card -> **`class="hero framed"`**. `.hero` gives
+  the absolute positioning, `.framed` gives the gold border and glow with no grayscale.
+
+**Open the downloaded `assets/hero.jpg` and look at it before you choose.** Do not infer from the
+URL or the filename. This is cheap to check and expensive to miss, because a grey cover slide
+still renders without raising any error.
+
 ## Bookend rule
 
 `data-mode="dark"` ONLY on the first and/or last slide. Middle slides are light. Dark bookends may
