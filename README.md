@@ -3,12 +3,14 @@
 A Claude Code skill that turns a **YouTube video, a news article, or pasted text** into a polished,
 on-brand **Instagram carousel** - 1080×1350 slides + caption + hashtags + alt text - rendered
 locally. Real logos, your colours, your face, AI illustration only where a slide needs a concept.
-You approve every one before anything posts.
+Then, if you want, the same approved slides become a **vertical Reel** (1080×1920 MP4 for Reels,
+Shorts and TikTok). You approve every one before anything posts.
 
 ## Requirements
 
 - **Claude Code** (desktop or CLI).
 - **Google Chrome** (used headless to render the slides).
+- **ffmpeg** for the optional Reel export (`brew install ffmpeg`, `sudo apt install ffmpeg`, or `winget install ffmpeg`). Not needed for carousels.
 - **Python 3** with **yt-dlp** (`pip install yt-dlp` or `brew install yt-dlp`) for YouTube transcripts. On Linux/Windows also `pip install pillow` for JPEG export (macOS uses built-in `sips`).
 - **The `copywriting` skill** (the carousel writes every caption and headline with it): install once with `npx skills add coreyhaines31/marketingskills@copywriting -g`.
 - Tested on **macOS**. Linux works (Chrome auto-detected); Windows via Git Bash is best-effort.
@@ -51,6 +53,11 @@ in `engine/brands/` to learn from.
 It proposes the slide takeaways first (you approve), builds + renders, writes the caption, shows you
 the set (you approve), then exports Instagram-ready JPEGs. Nothing posts without you.
 
+After you approve the set it offers a **Reel**: a 25-35s vertical video of the same slides with a
+slow push-in, swipe transitions and a progress bar, plus a cover frame. Or run it yourself:
+`bash engine/reel.sh <carousel folder> --accent "#F5C518"` (add `--music track.mp3` for an
+audio bed). See `reference/reel.md`.
+
 ## Optional automation
 
 `scripts/next-unprocessed-video.sh` (+ a Claude Code scheduled task) can watch your channel and
@@ -61,7 +68,7 @@ into a Postiz draft. See `reference/publishing.md`.
 
 - `SKILL.md` - the operating manual.
 - `reference/` - design rules, ingestion, voice/copy, QC checklist, AI visuals, style adaptation, publishing.
-- `engine/` - the render engine (CSS components, `render.sh`, bundled Poppins fonts, optional `kie.py`).
+- `engine/` - the render engine (CSS components, `render.sh`, `reel.sh`, bundled Poppins fonts, optional `kie.py`).
 - `scripts/` - channel detection + Postiz draft helpers.
 
 ## Hard rules baked in

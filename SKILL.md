@@ -111,14 +111,18 @@ re-render just that one. Rejects -> `_archive/`, never deleted.
 ### Step 7 - Offer upgrades (after the draft is approved)
 
 Only now, suggest optional extras as one-click upgrades, so the default stays fast and cheap:
+- a **Reel** (always offer this one first): the approved slides become a 1080x1920 video for
+  Reels / Shorts / TikTok with `engine/reel.sh`. Free, local, no new copy, about 1-2 minutes to
+  render. Needs `ffmpeg`. Read `reference/reel.md` before running it.
 - an **animated cover** (subtle motion loop via Higgsfield image-to-video, as a carousel video
   slide), and/or
 - **extra AI art** on a slide the user wants lifted.
-See `reference/ai-visuals.md` (Animated cover section). Never do these unasked.
+See `reference/reel.md` and `reference/ai-visuals.md` (Animated cover section). Never do these unasked.
 
 ### Step 8 - Export + publish
 
-Export PNG -> Instagram-ready JPEG; optionally create a Postiz DRAFT. Never auto-post.
+Export PNG -> Instagram-ready JPEG (and `reel/reel.mp4` if the user took the Reel); optionally
+create a Postiz DRAFT. Never auto-post.
 `reference/publishing.md`.
 
 ## Hard rules (enforced every time - learned through real review)
@@ -146,6 +150,7 @@ Export PNG -> Instagram-ready JPEG; optionally create a Postiz DRAFT. Never auto
 - `reference/qc-critic.md` - the QC checklist run after render.
 - `reference/style-reference.md` - adapting to a user-supplied reference carousel.
 - `reference/publishing.md` - JPEG export + Postiz draft + Instagram constraints.
+- `reference/reel.md` - the Reel export (`engine/reel.sh`): options, timing, QC, posting notes.
 
 ## This is the distributable bundle
 
